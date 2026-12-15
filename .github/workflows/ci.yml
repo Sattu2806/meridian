@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests
+      - run: uv run ruff format --check src tests
+      - run: uv run pytest -q
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t meridian .
+      - name: smoke test the image
+        run: |
+          docker volume create st
+          docker run --rm -v st:/state meridian meridian keys create ci --role viewer
+          docker run -d --name m --read-only --tmpfs /tmp -p 8766:8766 -v st:/state meridian
+          for i in $(seq 1 30); do curl -sf localhost:8766/healthz && break; sleep 1; done
+          curl -sf localhost:8766/readyz
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8766/mcp)" = 401
