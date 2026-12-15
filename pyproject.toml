@@ -3,6 +3,7 @@ name = "meridian"
 version = "0.1.0"
 description = "Portfolio risk & rebalancing desk as an MCP server: VaR, factor and stress analytics, tax-aware convex optimisation, governed paper trading."
 readme = "README.md"
+license = "MIT"
 authors = [
     { name = "Satender", email = "webdevsattu@gmail.com" }
 ]

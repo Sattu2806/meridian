@@ -246,3 +246,7 @@ For Docker, see Deploying with Docker above.
 - **Risk models:** the covariance and VaR models are standard textbook and regulatory methods, not a vendor risk model.
 - **Tax:** tax is a simplified US model. It uses flat short-term and long-term rates and ignores state tax, the NIIT
   nuance and loss carryforwards.
+
+## License
+
+MIT. See [LICENSE](LICENSE). The bundled market data in `data/market` comes from Yahoo Finance and the Kenneth French data library and stays under their terms.
