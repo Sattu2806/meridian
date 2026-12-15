@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+reports/
+data/*.db
+data/*.db-*
+data/*.key
+data/*.last
+data/backups/
+video/
+VIDEO.md

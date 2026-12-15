@@ -1,0 +1,43 @@
+[project]
+name = "meridian"
+version = "0.1.0"
+description = "Portfolio risk & rebalancing desk as an MCP server: VaR, factor and stress analytics, tax-aware convex optimisation, governed paper trading."
+readme = "README.md"
+authors = [
+    { name = "Satender", email = "webdevsattu@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "cvxpy>=1.9.4",
+    "mcp[cli]>=2.3,<3",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "scipy>=1.18.1",
+]
+
+[project.scripts]
+meridian = "meridian.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "anyio>=4.16.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/meridian/report.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
