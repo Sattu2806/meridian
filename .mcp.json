@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "meridian": {
+      "command": "uv",
+      "args": ["run", "--quiet", "meridian"],
+      "env": {
+        "MERIDIAN_ACTOR": "claude-code",
+        "MERIDIAN_APPROVAL_CODES": "out_of_band"
+      }
+    }
+  }
+}
